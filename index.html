@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mini E-shop – Διαχείριση Προϊόντων</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="logic.js" defer></script>
+</head>
+<body>
+  <header>
+    <h1>Mini E-shop</h1>
+    <p>Διαχείριση Καταλόγου Προϊόντων & Αποθέματος</p>
+  </header>
+
+  <main>
+    <section aria-labelledby="formHeading">
+      <h2 id="formHeading">Προσθήκη / Επεξεργασία Προϊόντος</h2>
+      <form id="productForm" novalidate>
+        <div class="field">
+          <label for="name">Όνομα Προϊόντος *</label>
+          <input type="text" id="name" name="name" required placeholder="π.χ. Ασύρματο Ποντίκι">
+          <span class="error-msg" id="nameError"></span>
+        </div>
+
+
+        <div class="field">
+          <label for="price">Τιμή (€) *</label>
+          <input type="number" id="price" name="price" step="0.01" min="0.01" required placeholder="π.χ. 24.90">
+          <span class="error-msg" id="priceError"></span>
+        </div>
+
+        <div class="field">
+          <label for="stock">Απόθεμα (τεμ.) *</label>
+          <input type="number" id="stock" name="stock" min="0" step="1" required placeholder="π.χ. 15">
+          <span class="error-msg" id="stockError"></span>
+        </div>
+
+        <div class="field">
+          <label for="category">Κατηγορία *</label>
+          <select id="category" name="category" required>
+            <option value="">-- Επιλέξτε κατηγορία --</option>
+            <option value="Ηλεκτρονικά">Ηλεκτρονικά</option>
+            <option value="Ρούχα">Ρούχα</option>
+            <option value="Βιβλία">Βιβλία</option>
+            <option value="Σπίτι">Σπίτι</option>
+          </select>
+          <span class="error-msg" id="categoryError"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="submitBtn">Αποθήκευση</button>
+          <button type="button" id="cancelBtn" hidden>Ακύρωση</button>
+        </div>
+      </form>
+    </section>
+
+    <section aria-labelledby="listHeading">
+      <div class="section-header">
+        <h2 id="listHeading">Κατάλογος Προϊόντων</h2>
+        <div class="summary-badge" id="inventorySummary">Σύνολο: 0 προϊόντα | Αξία: 0,00 €</div>
+      </div>
+
+      <div class="controls">
+        <input type="search" id="searchInput" placeholder="Αναζήτηση ονόματος...">
+        <select id="categoryFilter" aria-label="Φίλτρο κατηγορίας">
+          <option value="all">Όλες οι κατηγορίες</option>
+          <option value="Ηλεκτρονικά">Ηλεκτρονικά</option>
+          <option value="Ρούχα">Ρούχα</option>
+          <option value="Βιβλία">Βιβλία</option>
+          <option value="Σπίτι">Σπίτι</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="name" class="sortable">Προϊόν <span class="arrow"></span></th>
+              <th data-sort="category" class="sortable">Κατηγορία <span class="arrow"></span></th>
+              <th data-sort="price" class="sortable">Τιμή <span class="arrow"></span></th>
+              <th data-sort="stock" class="sortable">Απόθεμα <span class="arrow"></span></th>
+              <th>Ενέργειες</th>
+            </tr>
+          </thead>
+          <tbody id="productsTbody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Φόρμα καταχώρησης πελάτη -->
+    <section aria-labelledby="customerFormHead">
+      <h2 id="customerFormHead">Φόρμα Εγγραφής Πελάτη</h2>
+      <form id="customerForm" novalidate>
+        <div class="field">
+          <label for="user_name">Όνομα Χρήστη *</label>
+          <input type="text" id="user_name" name="user_name" required placeholder="π.χ. Γιώργος Παπαδόπουλος">
+          <span class="error-msg" id="userNameError"></span>
+        </div>
+
+        <div class="field">
+          <label for="email">Email *</label>
+          <input type="email" id="email" name="email" required placeholder="π.χ. georgepap@gmail.com">
+          <span class="error-msg" id="emailError"></span>
+        </div>
+
+        <div class="field">
+          <label for="registerDate">Ημερομηνία Εγγραφής *</label>
+          <input type="date" id="registerDate" name="registerDate" required>
+          <span class="error-msg" id="registerDateError"></span>
+        </div>
+
+        <div class="field">
+          <label for="role">Ρόλος *</label>
+          <select id="role" name="role" required>
+            <option value="">-- Επιλέξτε Ρόλο --</option>
+            <option value="Admin">Διαχειριστής/Admin</option>
+            <option value="User">Χρήστης/User</option>
+          </select>
+          <span class="error-msg" id="roleError"></span>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" id="customerSubmitBtn">Αποθήκευση</button>
+          <button type="reset" id="customerResetBtn">Καθαρισμός</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Ενότητα Κατάλογος χρηστών: διαχείρισης και καταγραφής χρηστών -->
+    <section aria-labelledby="usersListHeading">
+      <div class="section-header">
+        <h2 id="usersListHeading">Κατάλογος Χρηστών</h2>
+        <div class="summary-badge" id="usersSummary">Σύνολο: 0 χρηστών</div>
+      </div>
+
+      <div class="controls">
+        <input type="search" id="userSearchInput" placeholder="Αναζήτηση ονόματος ή email...">
+        <select id="roleFilter" aria-label="Φίλτρο ρόλου">
+          <option value="all">Όλοι οι ρόλοι</option>
+          <option value="Admin">Διαχειριστής/Admin</option>
+          <option value="User">Χρήστης/User</option>
+        </select>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th data-sort="user_name" class="sortable">Όνομα <span class="arrow"></span></th>
+              <th data-sort="role" class="sortable">Ρόλος <span class="arrow"></span></th>
+              <th data-sort="email" class="sortable">Email <span class="arrow"></span></th>
+              <th data-sort="registerDate" class="sortable">Ημερομηνία <span class="arrow"></span></th>
+              <th>Ενέργειες</th>
+            </tr>
+          </thead>
+          <tbody id="usersTbody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
